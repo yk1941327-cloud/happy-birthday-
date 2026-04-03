@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Hardik! ❤️</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Base & Theme --- */
+        :root {
+            --primary-bg: #0f0c29;
+            --mid-bg: #302b63;
+            --light-bg: #24243e;
+            --accent-pink: #ff758c;
+            --accent-glow: #ff7eb3;
+            --text-main: #f8f8f8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--primary-bg), var(--mid-bg), var(--light-bg));
+            background-attachment: fixed;
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .script-font {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* --- Main Content (Bulletproof Visible) --- */
+        #main-content {
+            display: block; 
+            opacity: 1;
+            padding-bottom: 50px;
+        }
+
+        /* --- Floating Particles --- */
+        .particles {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: -1;
+        }
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: floatUp linear infinite;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+
+        /* --- Header & Hero --- */
+        header { text-align: center; padding: 2rem 1rem; }
+        .hero-title {
+            font-size: 4rem;
+            color: #fff;
+            text-shadow: 0 0 10px var(--accent-pink), 0 0 20px var(--accent-glow), 0 0 40px var(--accent-pink);
+            margin-bottom: 10px;
+        }
+        .subtitle { font-size: 1.2rem; font-weight: 300; opacity: 0.8; }
+
+        /* --- Interactive Cards --- */
+        .cards-container {
+            display: flex; justify-content: center; gap: 2rem;
+            padding: 3rem 1rem; flex-wrap: wrap;
+        }
+        .interactive-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 2rem;
+            border-radius: 15px;
+            width: 300px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .interactive-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(255, 117, 140, 0.4);
+        }
+        .card-hidden-text {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 117, 140, 0.95);
+            color: white;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            padding: 1rem;
+        }
+        .interactive-card:hover .card-hidden-text { opacity: 1; }
+
+        /* --- Memory Lane (Polaroids) --- */
+        .section-title { text-align: center; font-size: 3rem; margin: 3rem 0 1rem; text-shadow: 0 0 10px var(--accent-glow); }
+        .memory-grid {
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; padding: 2rem;
+        }
+        .polaroid {
+            background: #fff; padding: 15px 15px 40px 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            transform: rotate(-3deg);
+            transition: transform 0.3s;
+            color: #333; width: 250px;
+        }
+        .polaroid:nth-child(even) { transform: rotate(4deg); }
+        .polaroid:hover { transform: scale(1.05) rotate(0deg); z-index: 10; }
+        .polaroid img { width: 100%; height: 200px; object-fit: cover; background: #eee; }
+        .polaroid p { text-align: center; font-family: 'Dancing Script', cursive; font-size: 1.5rem; margin-top: 10px; }
+
+        /* --- Special Message --- */
+        .message-section {
+            max-width: 800px; margin: 3rem auto; padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px; border: 1px solid var(--accent-pink);
+            box-shadow: 0 0 20px rgba(255, 117, 140, 0.2);
+            text-align: center; line-height: 1.8;
+        }
+
+        /* --- Jumpscare Button --- */
+        .surprise-wrapper { text-align: center; margin: 5rem 0; }
+        .btn-surprise {
+            background: linear-gradient(45deg, #ff0844 0%, #ffb199 100%);
+            border: none; padding: 15px 40px; font-size: 1.5rem;
+            color: white; border-radius: 50px; cursor: pointer;
+            font-family: 'Poppins', sans-serif; font-weight: 600;
+            box-shadow: 0 0 20px rgba(255, 8, 68, 0.6);
+            animation: pulse-btn 2s infinite;
+            transition: transform 0.2s;
+        }
+        .btn-surprise:hover { transform: scale(1.1); }
+        @keyframes pulse-btn {
+            0% { box-shadow: 0 0 0 0 rgba(255, 8, 68, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(255, 8, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 8, 68, 0); }
+        }
+
+        /* --- The "Cute" Jumpscare Overlay --- */
+        #jumpscare-overlay {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(255, 182, 193, 0.95);
+            display: none; justify-content: center; align-items: center;
+            z-index: 10000; flex-direction: column; overflow: hidden;
+        }
+        .jumpscare-banner {
+            font-family: 'Dancing Script', cursive; font-size: 8rem;
+            color: #ff0844; text-shadow: 0 0 30px white;
+            text-align: center; z-index: 2;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.1); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .cute-sticker {
+            position: absolute; font-size: 4rem; z-index: 1;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-50px); }
+        }
+
+        footer { text-align: center; padding: 2rem; opacity: 0.7; }
+        footer .heart { color: red; display: inline-block; animation: beat 1s infinite; }
+        @keyframes beat {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.3); }
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem; }
+            .jumpscare-banner { font-size: 4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="particles" id="particles-container"></div>
+
+    <div id="main-content">
+        <header>
+            <h2 class="subtitle">To my gorgeous girlfriend,</h2>
+            <h1 class="hero-title" id="hero-text">Happy Birthday, Hardik!</h1>
+        </header>
+
+        <section class="cards-container">
+            <div class="interactive-card">
+                <h3 class="script-font" style="font-size: 2rem;">Why I Love You</h3>
+                <p style="margin-top: 10px;">Hover to reveal...</p>
+                <div class="card-hidden-text">
+                    <p>Because you light up my world with your smile, your kindness, and the amazing person you are every single day.</p>
+                </div>
+            </div>
+            <div class="interactive-card">
+                <h3 class="script-font" style="font-size: 2rem;">My Promise</h3>
+                <p style="margin-top: 10px;">Hover to reveal...</p>
+                <div class="card-hidden-text">
+                    <p>To always stand by you, make you laugh, and create endless beautiful memories together.</p>
+                </div>
+            </div>
+        </section>
+
+        <h2 class="section-title">Our Memory Lane</h2>
+        <section class="memory-grid">
+            <div class="polaroid">
+                <img src="image1.jpg" alt="Our Memory" onerror="this.src='https://via.placeholder.com/250x200/ff758c/ffffff?text=Add+Photo+1'">
+                <p>That special day...</p>
+            </div>
+            <div class="polaroid">
+                <img src="image2.jpg" alt="Our Memory" onerror="this.src='https://via.placeholder.com/250x200/ff7eb3/ffffff?text=Add+Photo+2'">
+                <p>My favorite smile</p>
+            </div>
+            <div class="polaroid">
+                <img src="image3.jpg" alt="Our Memory" onerror="this.src='https://via.placeholder.com/250x200/ff0844/ffffff?text=Add+Photo+3'">
+                <p>Unforgettable moments</p>
+            </div>
+        </section>
+
+        <section class="message-section">
+            <h2 class="script-font" style="font-size: 2.5rem; margin-bottom: 20px; color: var(--accent-pink);">My Letter to You</h2>
+            <p>
+                Dear Hardik, <br><br>
+                Today is all about you. I wanted to make something special to show you just how much you mean to me. 
+                Every moment with you feels like magic. I hope this year brings you as much happiness as you bring into my life. 
+                <br><br>
+                Happy Birthday, my love. 💖
+            </p>
+        </section>
+
+        <div class="surprise-wrapper">
+            <p style="margin-bottom: 10px; font-style: italic; opacity: 0.8;">Warning: Highly classified birthday material below.</p>
+            <button class="btn-surprise" onclick="triggerJumpscare()">DO NOT CLICK!</button>
+        </div>
+
+        <footer>
+            Made with <span class="heart">❤️</span> just for you.
+        </footer>
+    </div>
+
+    <div id="jumpscare-overlay">
+        <h1 class="jumpscare-banner">I LOVE YOU HARDIK!</h1>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        // --- 1. Background Particles ---
+        window.onload = () => {
+            createParticles();
+        };
+
+        function createParticles() {
+            const container = document.getElementById('particles-container');
+            for (let i = 0; i < 30; i++) {
+                let particle = document.createElement('div');
+                particle.className = 'particle';
+                let size = Math.random() * 5 + 2; 
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.animationDuration = (Math.random() * 10 + 5) + 's';
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // --- 2. The "Lovely Jumpscare" Logic ---
+        function triggerJumpscare() {
+            const overlay = document.getElementById('jumpscare-overlay');
+            overlay.style.display = 'flex';
+
+            // Fire Confetti Cannon 
+            if(typeof confetti === 'function') {
+                var duration = 3000;
+                var end = Date.now() + duration;
+
+                (function frame() {
+                    confetti({
+                        particleCount: 7,
+                        angle: 60,
+                        spread: 55,
+                        origin: { x: 0 },
+                        colors: ['#ff0844', '#ffb199', '#ffffff', '#ff758c']
+                    });
+                    confetti({
+                        particleCount: 7,
+                        angle: 120,
+                        spread: 55,
+                        origin: { x: 1 },
+                        colors: ['#ff0844', '#ffb199', '#ffffff', '#ff758c']
+                    });
+
+                    if (Date.now() < end) {
+                        requestAnimationFrame(frame);
+                    }
+                }());
+            }
+
+            // Add cute stickers dynamically
+            const emojis = ['🐶', '🐱', '💖', '🎉', '🥰', '🎈', '🍰'];
+            for(let i=0; i < 15; i++) {
+                let sticker = document.createElement('div');
+                sticker.className = 'cute-sticker';
+                sticker.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                sticker.style.left = Math.random() * 90 + 'vw';
+                sticker.style.top = Math.random() * 90 + 'vh';
+                sticker.style.animationDuration = (Math.random() * 1 + 1) + 's';
+                sticker.style.animationDelay = Math.random() * 0.5 + 's';
+                overlay.appendChild(sticker);
+            }
+
+            // Click anywhere to close the jumpscare
+            overlay.onclick = function() {
+                overlay.style.display = 'none';
+                document.querySelectorAll('.cute-sticker').forEach(e => e.remove());
+            };
+        }
+    </script>
+</body>
+</html>
